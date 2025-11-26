@@ -94,7 +94,7 @@
         /* Oil Rig Animation */
         .oil-rig-container {
             position: relative;
-            width: 300px;
+            width: 400px;
             height: 400px;
             animation: float 3s ease-in-out infinite;
         }
@@ -104,38 +104,71 @@
             50% { transform: translateY(-10px); }
         }
 
-        .oil-rig {
-            fill: #2a2a2a;
-            stroke: #ff6b6b;
-            stroke-width: 2;
-            filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.5));
+        .oil-rig-container svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.6));
         }
 
-        .pump-head {
-            transform-origin: 150px 120px;
-            animation: pump 2s ease-in-out infinite;
+        /* Animate the pump beam */
+        #pumpBeam {
+            transform-origin: 5px 23px;
+            animation: pump 2.5s ease-in-out infinite;
         }
 
         @keyframes pump {
             0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(-25deg); }
+            50% { transform: rotate(-20deg); }
         }
 
-        .oil-drop {
-            fill: #1a1a1a;
+        /* Side oil drips */
+        .oil-drips-left,
+        .oil-drips-right {
+            position: fixed;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .oil-drips-left {
+            left: 0;
+        }
+
+        .oil-drips-right {
+            right: 0;
+        }
+
+        .oil-drip-side {
+            position: absolute;
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(180deg,
+                rgba(26, 26, 26, 0) 0%,
+                rgba(26, 26, 26, 0.8) 50%,
+                rgba(26, 26, 26, 0) 100%);
+            border-radius: 50%;
             opacity: 0;
-            animation: drip 2s ease-in infinite;
+            animation: dripDown 4s ease-in infinite;
         }
 
-        .oil-drop:nth-child(1) { animation-delay: 0s; }
-        .oil-drop:nth-child(2) { animation-delay: 0.5s; }
-        .oil-drop:nth-child(3) { animation-delay: 1s; }
-        .oil-drop:nth-child(4) { animation-delay: 1.5s; }
-
-        @keyframes drip {
-            0% { opacity: 0; transform: translateY(0); }
-            20% { opacity: 1; }
-            100% { opacity: 0; transform: translateY(100px); }
+        @keyframes dripDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh);
+            }
         }
 
         .content {
@@ -376,14 +409,21 @@
             }
 
             .oil-rig-container {
-                width: 200px;
+                width: 250px;
                 height: 300px;
+            }
+
+            .oil-drips-left,
+            .oil-drips-right {
+                width: 50px;
             }
         }
     </style>
 </head>
 <body>
     <div class="stars" id="stars"></div>
+    <div class="oil-drips-left" id="oilDripsLeft"></div>
+    <div class="oil-drips-right" id="oilDripsRight"></div>
 
     <div class="container">
         <header>
@@ -393,40 +433,27 @@
 
         <div class="hero">
             <div class="oil-rig-container">
-                <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Base Platform -->
-                    <rect class="oil-rig" x="100" y="350" width="100" height="40" rx="5"/>
-
-                    <!-- Support Legs -->
-                    <line class="oil-rig" x1="110" y1="350" x2="120" y2="280" stroke-width="4"/>
-                    <line class="oil-rig" x1="190" y1="350" x2="180" y2="280" stroke-width="4"/>
-
-                    <!-- Main Tower -->
-                    <rect class="oil-rig" x="130" y="200" width="40" height="150" rx="3"/>
-
-                    <!-- Pump Head (animated) -->
-                    <g class="pump-head">
-                        <!-- Pivot Point -->
-                        <circle class="oil-rig" cx="150" cy="120" r="8"/>
-
-                        <!-- Beam -->
-                        <rect class="oil-rig" x="80" y="110" width="140" height="20" rx="5"/>
-
-                        <!-- Counter Weight -->
-                        <rect class="oil-rig" x="75" y="100" width="30" height="40" rx="3"/>
-
-                        <!-- Pump Head -->
-                        <polygon class="oil-rig" points="210,110 230,110 235,130 205,130"/>
-
-                        <!-- Connecting Rod -->
-                        <line class="oil-rig" x1="220" y1="130" x2="220" y2="200" stroke-width="6"/>
-                    </g>
-
-                    <!-- Oil Drops -->
-                    <circle class="oil-drop" cx="220" cy="200" r="4"/>
-                    <circle class="oil-drop" cx="218" cy="220" r="3"/>
-                    <circle class="oil-drop" cx="222" cy="240" r="4"/>
-                    <circle class="oil-drop" cx="220" cy="260" r="3"/>
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 46 41" fill="#fff" fill-rule="evenodd" stroke="#ff6b6b" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <symbol id="A" overflow="visible">
+                            <g fill="#231f20" fill-rule="nonzero" stroke="none">
+                                <path d="M34.938.026l-1.74.926c-.58.309 1.962 6.294 2.962 8.182s6.393 10.256 7.775 9.515.555-7.516-2.024-12.021C39.332 2.137 35.518-.282 34.938.026z"/>
+                                <g id="pumpBeam">
+                                    <path d="M38.705 10.756L5.509 28.447l-2.473-4.64L36.233 6.116zm3.663 6.523h1.777v2.629h-1.777z"/>
+                                </g>
+                                <path d="M33.112 37.568l-7.985-19.524.012-.012-.012-.012-.309-.74-.753.309-.753-.309-.309.74-.012.012.012.012-7.985 19.512h-1.925v1.765h21.56v-1.765H33.11zm-9.059-16.92l2.9 7.072h-5.788l2.888-7.072zm-6.911 16.92l3.419-8.355h6.998l3.419 8.355H17.142zM3.036 23.808l-1.58 4.64h4.048z"/>
+                                <path d="M2.789 27.473h1.382v3.048H2.789z"/>
+                                <path d="M1.456 30.115h4.06v1.567h-4.06zm-.777 5.442h5.862l1.79 1.728v2.036H0V37.1z"/>
+                                <path d="M1.901 30.892h.494v5.64h-.494zm1.592 0h.494v5.64h-.494zm1.086 0h.494v5.64h-.494z"/>
+                            </g>
+                            <path d="M4.171 24.437l30.853-16.71.494.913-30.94 16.686z" fill-rule="nonzero" stroke="none"/>
+                            <g fill="#231f20">
+                                <path d="M42.911 19.081h.765v20.24h-.765zm-23.066 1.728l-6.775 16.76v1.752h-1.086v-1.876l6.257-15.785z" fill-rule="nonzero" stroke="none"/>
+                                <path d="M13.329 35.557h2.579v.666h-2.579zm.864-2.086h2.579v.666h-2.579zm.765-2.135h2.579v.666h-2.579zm.962-2.135h2.579v.666H15.92zm.864-2.061h2.579v.666h-2.579zm.938-2.147h2.579v.666h-2.579zm.827-1.851h2.579v.666h-2.579zm.815-2.061h2.579v.666h-2.579z" fill-rule="nonzero" stroke="none"/>
+                            </g>
+                        </symbol>
+                    </defs>
+                    <use xlink:href="#A" x=".5" y=".5"/>
                 </svg>
             </div>
         </div>
@@ -517,6 +544,22 @@
             star.style.animationDelay = Math.random() * 3 + 's';
             starsContainer.appendChild(star);
         }
+
+        // Create oil drips on the sides
+        function createOilDrips(containerId, numDrops) {
+            const container = document.getElementById(containerId);
+            for (let i = 0; i < numDrops; i++) {
+                const drip = document.createElement('div');
+                drip.className = 'oil-drip-side';
+                drip.style.left = Math.random() * 80 + 10 + '%';
+                drip.style.animationDelay = Math.random() * 4 + 's';
+                drip.style.animationDuration = (3 + Math.random() * 3) + 's';
+                container.appendChild(drip);
+            }
+        }
+
+        createOilDrips('oilDripsLeft', 15);
+        createOilDrips('oilDripsRight', 15);
 
         // Newsletter form handling
         document.getElementById('newsletterForm').addEventListener('submit', function(e) {
