@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StopOilNow - Take Action Against Fossil Fuels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffffff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a6f, #ff6b6b);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #a0a0a0;
+            margin-bottom: 10px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        /* Oil Rig Animation */
+        .oil-rig-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .oil-rig {
+            fill: #2a2a2a;
+            stroke: #ff6b6b;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.5));
+        }
+
+        .pump-head {
+            transform-origin: 150px 120px;
+            animation: pump 2s ease-in-out infinite;
+        }
+
+        @keyframes pump {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-25deg); }
+        }
+
+        .oil-drop {
+            fill: #1a1a1a;
+            opacity: 0;
+            animation: drip 2s ease-in infinite;
+        }
+
+        .oil-drop:nth-child(1) { animation-delay: 0s; }
+        .oil-drop:nth-child(2) { animation-delay: 0.5s; }
+        .oil-drop:nth-child(3) { animation-delay: 1s; }
+        .oil-drop:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes drip {
+            0% { opacity: 0; transform: translateY(0); }
+            20% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(100px); }
+        }
+
+        .content {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease-out;
+            color: #e0e0e0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+            padding: 0 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            animation: slideUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.2s; }
+        .stat-card:nth-child(2) { animation-delay: 0.4s; }
+        .stat-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 107, 107, 0.1);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 107, 107, 0.05);
+            border-top: 2px solid rgba(255, 107, 107, 0.3);
+            border-bottom: 2px solid rgba(255, 107, 107, 0.3);
+            margin: 40px 0;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 30px auto;
+            display: flex;
+            gap: 10px;
+            animation: slideUp 1.5s ease-out;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 18px 25px;
+            font-size: 1rem;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .email-input:focus {
+            border-color: #ff6b6b;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .email-input::placeholder {
+            color: #666;
+        }
+
+        .submit-btn {
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a6f);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .action-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .action-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: scale(1.02);
+        }
+
+        .action-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .action-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+        }
+
+        .action-text {
+            color: #b0b0b0;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px 20px;
+            border-top: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .legal {
+            font-size: 0.7rem;
+            color: #555;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(46, 213, 115, 0.2);
+            border: 1px solid rgba(46, 213, 115, 0.5);
+            color: #2ed573;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .message {
+                font-size: 1.3rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .oil-rig-container {
+                width: 200px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header>
+            <h1>STOPOILNOW</h1>
+            <p class="tagline">The Time for Action is Now</p>
+        </header>
+
+        <div class="hero">
+            <div class="oil-rig-container">
+                <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Base Platform -->
+                    <rect class="oil-rig" x="100" y="350" width="100" height="40" rx="5"/>
+
+                    <!-- Support Legs -->
+                    <line class="oil-rig" x1="110" y1="350" x2="120" y2="280" stroke-width="4"/>
+                    <line class="oil-rig" x1="190" y1="350" x2="180" y2="280" stroke-width="4"/>
+
+                    <!-- Main Tower -->
+                    <rect class="oil-rig" x="130" y="200" width="40" height="150" rx="3"/>
+
+                    <!-- Pump Head (animated) -->
+                    <g class="pump-head">
+                        <!-- Pivot Point -->
+                        <circle class="oil-rig" cx="150" cy="120" r="8"/>
+
+                        <!-- Beam -->
+                        <rect class="oil-rig" x="80" y="110" width="140" height="20" rx="5"/>
+
+                        <!-- Counter Weight -->
+                        <rect class="oil-rig" x="75" y="100" width="30" height="40" rx="3"/>
+
+                        <!-- Pump Head -->
+                        <polygon class="oil-rig" points="210,110 230,110 235,130 205,130"/>
+
+                        <!-- Connecting Rod -->
+                        <line class="oil-rig" x1="220" y1="130" x2="220" y2="200" stroke-width="6"/>
+                    </g>
+
+                    <!-- Oil Drops -->
+                    <circle class="oil-drop" cx="220" cy="200" r="4"/>
+                    <circle class="oil-drop" cx="218" cy="220" r="3"/>
+                    <circle class="oil-drop" cx="222" cy="240" r="4"/>
+                    <circle class="oil-drop" cx="220" cy="260" r="3"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="content">
+            <p class="message">
+                Every second, fossil fuels destroy our planet. Every moment, we have the power to stop it.
+                The future is renewable. The future is now.
+            </p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">87%</div>
+                <div class="stat-label">Global CO₂ Emissions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1.5°C</div>
+                <div class="stat-label">Critical Threshold</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2050</div>
+                <div class="stat-label">Net Zero Target</div>
+            </div>
+        </div>
+
+        <div class="action-items">
+            <div class="action-card">
+                <div class="action-icon">⚡</div>
+                <div class="action-title">Educate</div>
+                <div class="action-text">Learn the truth about fossil fuel impact and share knowledge with others.</div>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">🌱</div>
+                <div class="action-title">Transform</div>
+                <div class="action-text">Switch to renewable energy sources and sustainable alternatives.</div>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">📢</div>
+                <div class="action-title">Amplify</div>
+                <div class="action-text">Raise your voice and demand climate action from leaders.</div>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">🤝</div>
+                <div class="action-title">Unite</div>
+                <div class="action-text">Join the global movement fighting for our planet's future.</div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 class="cta-title">Stay Informed. Take Action.</h2>
+            <p style="color: #a0a0a0; margin-bottom: 20px;">
+                Join our newsletter for the latest updates, research, and action opportunities.
+            </p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input
+                    type="email"
+                    class="email-input"
+                    placeholder="Enter your email"
+                    required
+                    id="emailInput"
+                >
+                <button type="submit" class="submit-btn">Subscribe</button>
+            </form>
+            <div class="success-message" id="successMessage">
+                ✓ Thank you for joining the movement! Check your email to confirm your subscription.
+            </div>
+        </div>
+
+        <footer>
+            <div class="legal">
+                <strong>LEGAL DISCLAIMER:</strong> StopOilNow.com is an educational and informational website dedicated to raising awareness about the environmental impact of fossil fuels and promoting sustainable energy alternatives. This website provides information for educational purposes only. We are not responsible for how individuals choose to use, interpret, or act upon the information provided on this site. All content is provided "as is" without warranty of any kind. Users are solely responsible for their own actions and decisions. This site does not advocate for illegal activities and encourages all individuals to comply with applicable laws and regulations. By using this website, you acknowledge that StopOilNow.com, its creators, contributors, and affiliates bear no responsibility or liability for any actions taken based on information obtained from this site. Always consult with appropriate professionals and authorities before taking any action. The views expressed on this website do not necessarily reflect the views of any affiliated organizations or individuals.
+            </div>
+            <p style="color: #666; margin-top: 20px; font-size: 0.9rem;">
+                © 2025 StopOilNow.com - Together for a Sustainable Future
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Create animated stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Newsletter form handling
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            const successMessage = document.getElementById('successMessage');
+
+            // Here you would normally send the email to your backend
+            console.log('Newsletter signup:', email);
+
+            // Show success message
+            successMessage.style.display = 'block';
+            this.reset();
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+
+        // Add parallax effect to oil rig on scroll
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const oilRig = document.querySelector('.oil-rig-container');
+            if (oilRig) {
+                oilRig.style.transform = 'translateY(' + (scrolled * 0.3) + 'px)';
+            }
+        });
+    </script>
+</body>
+</html>
